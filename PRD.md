@@ -3,7 +3,7 @@
 **Product:** Open Creator Monetisation  
 **Repository:** Das-rebel/open-creator-monetisation  
 **Status:** Proposed; product definition and technical validation  
-**Version:** 0.1  
+**Version:** 0.2  
 **Last updated:** 1 January 2027  
 **Intended first-party code licence:** Apache License 2.0
 
@@ -872,3 +872,119 @@ Official platform and upstream repository documentation is the source of truth. 
 - Tauri: https://github.com/tauri-apps/tauri
 
 This PRD is the current product specification, not evidence that a capability is implemented. Any change to the north star, platform assumptions, licence policy or P0 scope should be reflected here and, where relevant, in VISION.md.
+
+
+## 21. Latent-space programming research track
+
+**Priority:** P2 research only. This section does not move LSP into the P0 product scope or claim that it is implemented.
+
+### 21.1 Purpose and scope
+
+Investigate whether a planner can safely program a compatible frozen video generator's internal representations to improve difficult local placement tasks beyond the strongest deterministic and ordinary masked-editing routes.
+
+LSP is distinct from prompt-only video generation and distinct from ordinary masked inpainting. It requires a model-specific inference adapter that can inspect and modify declared intermediate states during generation, such as encoder features, noisy latents and supported attention representations. The exact available states must be verified per model and version.
+
+Initial target tasks:
+- Local repair around an already approved placement boundary.
+- Reduce local illumination, shadow or reflection mismatch.
+- Improve feature/geometry consistency during camera movement.
+- Preserve object appearance and foreground ordering through occlusion.
+
+Out of scope for the initial experiment:
+- Generating or altering creator endorsements.
+- Changing a person's apparent actions, face, body or speech.
+- Generating or redrawing logos, packaging, product labels or legal copy.
+- Full-scene regeneration where a smaller deterministic or masked edit is sufficient.
+- Training or updating the generator's weights.
+
+### 21.2 Functional requirements
+
+**FR-11: Model capability manifest**
+- Every candidate adapter must declare model/checkpoint identity, immutable revision, hashes, licences, runtime, hardware requirements and supported latent hook points.
+- Every skill must be individually declared and versioned.
+- Unsupported or unverified operations must fail closed.
+- Model weights remain frozen throughout latent-program execution.
+
+**FR-12: Typed latent program**
+- The planner emits a typed declarative program, not arbitrary Python, shell, notebook or code execution.
+- The schema binds operations to explicit masks, source time ranges, coordinate systems, tensor stages and capability IDs.
+- Static validation checks bounds, operation order, tensor layout, frame range, region constraints and resource budgets before execution.
+- No network, filesystem or unrestricted process access is available to the program.
+
+**FR-13: Region and time confinement**
+- Writable regions must be subsets of the creator-approved mask.
+- Protected regions and frames are immutable to latent operations.
+- Empty, invalid, out-of-range or ambiguous masks cause rejection.
+- Every operation records its exact spatial/temporal scope.
+
+**FR-14: Exact asset preservation**
+- Approved brand assets and legal text are never regenerated as authoritative content.
+- The exact source artwork is restored by deterministic compositing after refinement.
+- Output is rejected if exact asset restoration, protected-region checks or final QA fail.
+
+**FR-15: Human approval and provenance**
+- Latent outputs are drafts, never approved or publish-ready by default.
+- Persist program hash, planner/model versions, generator/checkpoint hash, adapter revision, operation trace, masks, source and asset hashes, seeds, settings, resource use, QA and approvals.
+- Material edits invalidate prior approval.
+
+**FR-16: Runtime budgets and failure handling**
+- Enforce limits on frames, tensor dimensions, iterations, wall-clock time, VRAM and output size.
+- Support cancellation and guaranteed hook/resource cleanup.
+- Failures must not mutate source media or corrupt the local project.
+
+### 21.3 Architecture placement
+
+LSP is an optional refinement branch after the deterministic preview and initial QA diagnosis. It does not replace perception, surface selection, tracking, source-media management or the final compositor.
+
+The model-adapter boundary is capability-driven. The initial runtime proposal and typed operation set are documented in:
+
+- [Latent Program Runtime](docs/architecture/LATENT_PROGRAM_RUNTIME.md)
+- [ADR-0001: Latent Program Interface](docs/adr/ADR-0001-LATENT-PROGRAM-INTERFACE.md)
+
+VACE/Wan2.1 remains a separate candidate masked-generation route. It must not be described as LSP unless a specific implementation independently exposes the required hooks and passes conformance tests.
+
+### 21.4 Candidate model and licensing
+
+MiniMax H3 is the first research candidate because the LSP project presents demonstrations using it and the public model card describes released video model weights, a Qwen3-VL-32B-based encoder, visual/audio VAE components and a 33B-parameter dense Omni Transformer.
+
+However, MiniMax H3 is released under a Community License Agreement, not Apache or MIT. The published agreement excludes the EU, UK, Republic of Korea and USA from its default Applicable Territory and imposes downstream-use, safeguards, redistribution, attribution and commercial requirements. It also restricts use of H3 outputs to improve other AI models. The project must not bundle H3, enable it as a global default, or make it available in excluded territories without separate authorization and legal review.
+
+Official sources:
+- LSP project: https://latent-space-programming.github.io/
+- H3 model card: https://huggingface.co/MiniMaxAI/MiniMax-H3
+- H3 licence: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+
+India is not among the excluded territories named in the reviewed agreement, but this does not eliminate its other contractual requirements. A globally distributed product should prefer an alternative model with compatible terms where one is technically suitable.
+
+The LSP project page was published on 29 December 2026 and states that the full paper is forthcoming. Treat published demonstrations and metrics as author-reported evidence. Do not claim third-party replication or product performance.
+
+### 21.5 Benchmark and release gate
+
+Use a controlled comparison between:
+- Deterministic geometric tracking and compositing.
+- Strong tracking/masking plus deterministic compositing.
+- Conventional masked video editing without latent-program interventions.
+- The LSP-enabled adapter.
+- An expert-created reference.
+
+Use the same clips, artwork, masks, output settings and blinded review protocol. The proposed held-out set follows Section 12.1. Do not tune on the held-out set.
+
+The LSP route must pass all exact-asset, protected-region, source-preservation and provenance gates. It must show a repeatable held-out improvement in a pre-registered difficult task and reduce median creator correction time by at least 20%, or meet an equivalent pre-agreed creator-value threshold, without an unacceptable compute/latency penalty.
+
+Protocol: [Latent Editing Benchmark](docs/benchmarks/LATENT_EDITING_BENCHMARK.md).
+
+### 21.6 Research sequencing
+
+1. Audit the full LSP paper and reproducibility materials when released.
+2. Inspect H3 and at least one alternative model for stable internal hook access and licensing fit.
+3. Start with read-only tensor probes; measure shape, memory, timing and output invariance.
+4. Prove one bounded latent operation on synthetic clips.
+5. Implement the typed runtime and conformance tests.
+6. Run the held-out benchmark and publish failures as well as wins.
+7. Make an explicit adopt/defer/reject decision before exposing the capability in the product UI.
+
+The research plan is [LSP Reproduction Plan](docs/research/LSP_REPRODUCTION_PLAN.md). This work must not delay the P0 local alpha or the existing deterministic placement benchmark.
+
+## 22. Updated research and release status
+
+The LSP runtime, adapter, benchmark and program schema are documentation proposals only. No executable implementation, benchmark run, model integration, licence approval or creator-facing capability is implied by these requirements. The product status remains product definition and technical validation until code and evidence demonstrate otherwise.
