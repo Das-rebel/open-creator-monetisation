@@ -10,6 +10,10 @@ The software is designed to work without a mandatory marketplace, proprietary cl
 
 - [Vision](VISION.md) — why the project exists, the principles it protects, and the long-term direction.
 - [Product Requirements Document](PRD.md) — user journeys, scope, requirements, architecture, models, evaluation, and release gates.
+- [Latent Program Runtime](docs/architecture/LATENT_PROGRAM_RUNTIME.md) — proposed model-adapted runtime and safety boundaries for LSP research.
+- [LSP Reproduction Plan](docs/research/LSP_REPRODUCTION_PLAN.md) — evidence review, model feasibility, staged experiments, and go/no-go criteria.
+- [Latent Editing Benchmark](docs/benchmarks/LATENT_EDITING_BENCHMARK.md) — controlled comparison protocol and acceptance gates.
+- [ADR-0001](docs/adr/ADR-0001-LATENT-PROGRAM-INTERFACE.md) — architecture decision to keep LSP experimental and outside P0.
 - [License](LICENSE) — Apache License 2.0.
 
 ## The core distinction
@@ -40,3 +44,8 @@ Both paths matter. They must remain technically and operationally distinct.
 The project is being specified before implementation. Contributions should start with the vision and PRD, then propose a scoped issue or design change. Do not submit creator footage, private sponsor assets, credentials, or copyrighted datasets unless the submitter has the right to share them and the contribution explicitly documents those rights.
 
 See the PRD for the current proposed architecture and validation plan.
+
+
+## Latent-space programming status
+
+Latent-space programming is documented as a gated research track, not an implemented feature or a dependency. Deterministic placement remains the default. The project will only adopt LSP after model-hook feasibility, licensing, exact-asset integrity, and held-out benchmark gates pass.
