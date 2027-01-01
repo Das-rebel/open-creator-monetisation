@@ -233,3 +233,34 @@ The project should measure creator utility and output quality, not only download
 The project is succeeding when an ordinary creator can take an old video archive, find a genuine monetisation opportunity, prepare a high-quality and properly disclosed asset, approve it, distribute it through a supported route, and retain control of the underlying work—without needing our marketplace or cloud service.
 
 That is the north star.
+
+
+## 14. Programmable generative models as a future capability
+
+The long-term technical direction may include programmable access to a generative model's internal representations, not only prompt-based generation or conventional masked editing. Latent-space programming (LSP) is one research direction: a planner can express bounded constraints as a program over a frozen model's intermediate states, inspect the decoded result, and revise the program.
+
+For this project, that capability is relevant only where it improves a creator-approved placement: for example, a difficult local boundary, scene-consistent repair, motion-aware feature alignment, or an occlusion transition that conventional tracking and compositing cannot handle economically.
+
+This does **not** change the product's north star. Open Creator Monetisation remains an archive-to-revenue workflow and creator-control layer, not a general-purpose video generation model or an LSP research lab.
+
+The following boundaries are strategic requirements:
+
+- Deterministic geometry, masks, tracking and compositing remain the default.
+- LSP is an optional, model-specific research adapter, not a baseline dependency.
+- A model must expose inspectable and safely modifiable internal states before it can claim LSP capability. A VAE or a masked-generation API alone is not proof.
+- The generator stays frozen during a latent-program job.
+- Exact supplied brand artwork, logos, product labels and legal text are restored from their approved source assets after any generative operation.
+- Face, body, speech, apparent action and endorsement regions remain protected by default.
+- Programs are typed, bounded, auditable and incapable of arbitrary code execution.
+- Every output remains an unapproved draft until the creator reviews it.
+- Model code, weights, output terms, regional permissions and distribution rights are evaluated separately.
+
+The current LSP project page is a research reference, not a shipped dependency. Its page is dated 29 December 2026 and states that the full paper is forthcoming. MiniMax H3 is a candidate for reproducing the demonstrations, but its Community License Agreement has territorial and commercial restrictions that prevent treating it as a globally uniform default. Alternative model adapters should be explored.
+
+The project will adopt LSP only if a controlled, held-out benchmark shows repeatable creator value over deterministic and conventional masked-editing baselines, while meeting exact-asset integrity, protected-region, provenance, latency and licensing requirements.
+
+Research specifications:
+- [Latent Program Runtime](docs/architecture/LATENT_PROGRAM_RUNTIME.md)
+- [LSP Reproduction Plan](docs/research/LSP_REPRODUCTION_PLAN.md)
+- [Latent Editing Benchmark](docs/benchmarks/LATENT_EDITING_BENCHMARK.md)
+- [ADR-0001: Latent Program Interface](docs/adr/ADR-0001-LATENT-PROGRAM-INTERFACE.md)
